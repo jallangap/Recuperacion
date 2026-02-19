@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  service-b:
+    build: ./backend/service-b
+    ports:
+      - "8001:8000"
+
+  service-a:
+    build: ./backend/service-a
+    ports:
+      - "8000:8000"
+    environment:
+      - SERVICE_B_URL=http://service-b:8000
+      - COMM_MODE=rest
+      - DB_MODE=mysql
+    depends_on:
+      - service-b
+      - mysql
+      - mongo
+      - redis
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+
+  mongo:
+    image: mongo
+
+  redis:
+    image: redis
